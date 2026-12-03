@@ -55,7 +55,7 @@ dd{margin:2px 0 0;color:var(--mute);max-width:65ch}
 <div class="bingo" id="bingo" role="status"><b>Bingo!</b>Type BINGO in the Teams chat now.</div>
 
 <h2>Glossary</h2>
-<p class="sub" style="margin-top:0">All 30 terms in the game. The ones on your card are highlighted.</p>
+<p class="sub" style="margin-top:0">The terms from today's workshop. The ones on your card are highlighted.</p>
 <dl id="gloss"></dl>
 <p class="foot">Workshop by Tess Dejaeghere, Ghent University. Your card is stored only in this browser.</p>
 </main>
@@ -93,13 +93,16 @@ const T=[
 ["Open-weights model","A model whose trained parameters you can download and run yourself, e.g. Qwen."],
 ["Agentic system","An AI that plans and carries out several steps by itself, using tools, instead of answering a single question."]
 ];
-const K="mmmonk-bingo-v1";
+const K="mmmonk-bingo-v2";
+// cards use only the 20 terms that the scenario slides reveal, so every card can win
+const CARD=new Set(["Semantic search","HTR","Vision Language Model (VLM)","OCR","Classification model","Computer vision","RAG","Bias","Fine-tuning","Annotations","Temperature","Agentic system","Knowledge graph","Entity linking","Open-weights model","Evaluation metric","Human in the loop","Regular expression (regex)","Context window","Named Entity Recognition (NER)"]);
+const POOL=T.map((_,i)=>i).filter(i=>CARD.has(T[i][0]));
 const grid=document.getElementById("grid"),gloss=document.getElementById("gloss"),count=document.getElementById("count"),banner=document.getElementById("bingo");
 const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i));}LINES.push([0,5,10,15],[3,6,9,12]);
 let st=null;
-function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.ids&&s.ids.length===16)return s;}catch(e){}return null;}
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.ids&&s.ids.length===16&&s.ids.every(i=>POOL.includes(i)))return s;}catch(e){}return null;}
 function save(){try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}}
-function deal(){const ids=T.map((_,i)=>i);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return{ids:ids.slice(0,16),marked:[]};}
+function deal(){const ids=POOL.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return{ids:ids.slice(0,16),marked:[]};}
 function render(){
   const m=new Set(st.marked);
   const wins=LINES.filter(l=>l.every(i=>m.has(i)));
