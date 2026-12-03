@@ -93,9 +93,9 @@ const T=[
 ["Open-weights model","A model whose trained parameters you can download and run yourself, e.g. Qwen."],
 ["Agentic system","An AI that plans and carries out several steps by itself, using tools, instead of answering a single question."]
 ];
-const K="mmmonk-bingo-v2";
+const K="mmmonk-bingo-v3";
 // cards use only the 20 terms that the scenario slides reveal, so every card can win
-const CARD=new Set(["Semantic search","HTR","Vision Language Model (VLM)","OCR","Classification model","Computer vision","RAG","Bias","Fine-tuning","Annotations","Temperature","Agentic system","Knowledge graph","Entity linking","Open-weights model","Evaluation metric","Human in the loop","Regular expression (regex)","Context window","Named Entity Recognition (NER)"]);
+const CARD=new Set(["Semantic search","HTR","Vision Language Model (VLM)","OCR","Classification model","Computer vision","RAG","Bias","Fine-tuning","Annotations","Hallucination","Agentic system","Knowledge graph","Entity linking","Open-weights model","Evaluation metric","Human in the loop","Large Language Model (LLM)","Prompting","Named Entity Recognition (NER)"]);
 const POOL=T.map((_,i)=>i).filter(i=>CARD.has(T[i][0]));
 const grid=document.getElementById("grid"),gloss=document.getElementById("gloss"),count=document.getElementById("count"),banner=document.getElementById("bingo");
 const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i));}LINES.push([0,5,10,15],[3,6,9,12]);
